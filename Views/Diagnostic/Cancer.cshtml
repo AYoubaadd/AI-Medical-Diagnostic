@@ -1,0 +1,156 @@
+﻿@{
+    ViewBag.Title = "Diagnostic du Cancer du Poumon";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-lungs-fill me-2 text-danger"></i>
+            Diagnostic du Cancer du Poumon
+        </h2>
+        <p class="text-muted">Veuillez remplir le formulaire ci-dessous pour obtenir une prédiction assistée par l’IA.</p>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-info text-center shadow-sm">
+            <i class="bi bi-clipboard2-check me-2"></i>
+            @Html.Raw(ViewBag.Result)
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header text-white rounded-top-4"
+             style="background: linear-gradient(90deg, #007bff, #6610f2);">
+            <h4 class="mb-0">
+                <i class="bi bi-clipboard-pulse me-2"></i>
+                Formulaire Patient
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+            @using (Html.BeginForm("Cancer", "Diagnostic", FormMethod.Post))
+            {
+                <div class="row g-4">
+                    <!-- Bloc 1 : Infos personnelles -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-person-fill me-2"></i> Informations Personnelles
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Sexe", new List<SelectListItem>
+                        {
+                        new SelectListItem { Text = "Homme", Value = "1" },
+                        new SelectListItem { Text = "Femme", Value = "0" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Sexe</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("AGE", null, new { @class = "form-control", type = "number", placeholder = "Âge", required = "required" })
+                            <label>Âge</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("SMOKING", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Tabagisme</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("YELLOW_FINGERS", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Doigts Jaunes</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("ANXIETY", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Anxiété</label>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2 : Santé générale -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-heart-pulse-fill me-2"></i> Santé Générale
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("PEER_PRESSURE", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Pression des Pairs</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("CHRONIC_DISEASE", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Maladie Chronique</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("FATIGUE", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Fatigue</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("ALLERGY", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Allergie</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("WHEEZING", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Sifflement Respiratoire</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="row g-4">
+                    <!-- Bloc 3 : Habitudes de vie -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-cup-straw me-2"></i> Habitudes de Vie
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("ALCOHOL_CONSUMING", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Consommation d'Alcool</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("COUGHING", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Toux</label>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 4 : Symptômes respiratoires -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-lungs me-2"></i> Symptômes Respiratoires
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("SHORTNESS_OF_BREATH", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Essoufflement</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("SWALLOWING_DIFFICULTY", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Difficulté à Avaler</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("CHEST_PAIN", null, new { @class = "form-control", type = "number", placeholder = "0 ou 1" })
+                            <label>Douleur Thoracique</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5 shadow">
+                        <i class="bi bi-activity me-2"></i> Prédire le Cancer du Poumon
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

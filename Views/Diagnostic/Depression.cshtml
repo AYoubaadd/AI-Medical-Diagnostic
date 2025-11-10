@@ -1,0 +1,401 @@
+﻿@{
+    ViewBag.Title = "Diagnostic Dépression";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold ">
+            <i class="bi bi-emoji-frown-fill me-2"></i>
+            Diagnostic de la Dépression
+        </h2>
+        <p class="text-muted">Importez un document ou remplissez le formulaire ci-dessous, puis cliquez sur <strong>"Prédire"</strong>.</p>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-info text-center shadow-sm rounded-pill">
+            <i class="bi bi-clipboard2-check me-2"></i>
+            @Html.Raw(ViewBag.Result)
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+         <div class="card-header bg-gradient text-white rounded-top-4"
+              > 
+             <h4 class="mb-0">
+                 <i class="bi bi-clipboard-pulse me-2"></i>
+                 Formulaire de Diagnostic 
+           </h4> 
+        </div> 
+
+        
+
+       
+
+        <div class="card-body p-4">
+            @using (Html.BeginForm("Depression", "Diagnostic", FormMethod.Post))
+            {
+                <div class="row g-4">
+
+                    <!-- Zone Upload -->
+                    <div class="mb-4 text-center">
+                        <div id="dropZone" class="border border-2 border-dashed rounded-4 p-4 bg-light shadow-sm">
+                            <i class="bi bi-cloud-upload display-4 text-primary mb-3"></i>
+                            <p class="text-muted mb-2">
+                                Glissez-déposez un document ici, ou cliquez pour en sélectionner un afin de remplir automatiquement les champs.
+                            </p>
+
+                            <!-- input file -->
+                            <input type="file" id="documentUpload" name="document"
+                                   accept=".pdf,.doc,.docx,.txt,.png"
+                                   style="position:absolute; left:-9999px;" onchange="showFileName(this)" />
+
+                            <!-- label bouton -->
+                            <label for="documentUpload" class="btn btn-outline-primary rounded-pill px-4" role="button">
+                                <i class="bi bi-folder2-open"></i> Sélectionner un document
+                            </label>
+
+                            <button type="button" class="btn btn-gradient px-5 py-2 rounded-pill shadow-lg mt-2" onclick="uploadDocument()">
+                                <i class="bi bi-arrow-up-circle"></i> Importer
+                            </button>
+
+                            <div id="fileNameDisplay" class="mt-3 text-muted small fst-italic"></div>
+                        </div>
+                    </div>
+                    
+
+ 
+
+                    <!-- Bloc 1 : Profil & Scolarité/Profession -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-person-fill me-2"></i>
+                            Profil & Scolarité/Profession
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("Age", null, new { @class = "form-control", type = "number", placeholder = "Âge", required = "required" })
+                            <label>Âge</label>
+                        </div>
+
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Sexe",
+                                     new SelectList(new[] {
+                        new { Value = "0", Text = "Femme" },
+                        new { Value = "1", Text = "Homme" }
+                        
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Sexe</label>
+                        </div>
+
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Profession",
+                                     new SelectList(new[] {
+                        new { Value = "1", Text = "Étudiant" },
+                        new { Value = "2", Text = "Employé" },
+                        new { Value = "3", Text = "Ingénieur civil" },
+                        new { Value = "4", Text = "Architecte" },
+                        new { Value = "5", Text = "UX/UI Designer" },
+                        new { Value = "6", Text = "Marketeur digital" },
+                        new { Value = "7", Text = "Rédacteur de contenu" },
+                        new { Value = "8", Text = "Consultant éducatif" },
+                        new { Value = "9", Text = "Enseignant" },
+                        new { Value = "10", Text = "Manager" },
+                        new { Value = "11", Text = "Chef cuisinier" },
+                        new { Value = "12", Text = "Médecin" },
+                        new { Value = "13", Text = "Entrepreneur" },
+                        new { Value = "14", Text = "Avocat" },
+                        new { Value = "15", Text = "Pharmacien" }
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Profession</label>
+                        </div>
+
+                        <!-- niveau d'études -->
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("levelstudy",
+                                     new SelectList(new[] {
+                        new { Value = "1", Text = "Licence / Équivalent" },
+                        new { Value = "2", Text = "Master / Équivalent" },
+                        new { Value = "3", Text = "Doctorat / Médecine (PhD, MD…)" },
+                        new { Value = "4", Text = "Autres" }
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Niveau d’études</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("CGPA", null, new { @class = "form-control", type = "number", step = "0.01", min = "0", max = "10", placeholder = "Ex : 7.50" })
+                            <label>CGPA (sur 10)</label>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 2 : Sommeil & Habitudes de vie -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-moon-stars-fill me-2"></i>
+                            Sommeil & Habitudes de vie
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("SleepDuration",
+                                     new SelectList(new[] {
+                        new { Value = "0", Text = "Moins de 5 heures" },
+                        new { Value = "1", Text = "5 – 6 heures" },
+                        new { Value = "2", Text = "7 – 8 heures" },
+                        new { Value = "3", Text = "Plus de 8 heures" },
+                        new { Value = "4", Text = "Autres" }
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Durée du sommeil</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("DietaryHabits",
+                                     new SelectList(new[] {
+                        new { Value = "1", Text = "Saines" },
+                        new { Value = "2", Text = "Modérées" },
+                        new { Value = "3", Text = "Mauvaises" },
+                        new { Value = "4", Text = "Autres" }
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Habitudes alimentaires</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("WorkStudyHours", null, new { @class = "form-control", type = "number", min = "0", placeholder = "Ex : 6" })
+                            <label>Heures de travail/étude (par jour)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("FinancialStress", null, new { @class = "form-control", type = "number", min = "0", max = "5", placeholder = "0 à 5" })
+                            <label>Stress financier (0–5)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("FamilyHistory",
+                                     new SelectList(new[] {
+                        new { Value = "1", Text = "Oui" },
+                        new { Value = "0", Text = "Non" }
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Antécédents familiaux de dépression</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="row g-4">
+                    <!-- Bloc 3 : Pressions & Satisfaction -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Pressions & Satisfaction
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("AcademicPressure", null, new { @class = "form-control", type = "number", step = "1", min = "0", max = "5", placeholder = "0 à 5" })
+                            <label>Pression académique (0–5)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("WorkPressure", null, new { @class = "form-control", type = "number", step = "1", min = "0", max = "5", placeholder = "0 à 5" })
+                            <label>Pression au travail (0–5)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("StudySatisfaction", null, new { @class = "form-control", type = "number", step = "1", min = "0", max = "5", placeholder = "0 à 5" })
+                            <label>Satisfaction des études (0–5)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("JobSatisfaction", null, new { @class = "form-control", type = "number", step = "1", min = "0", max = "4", placeholder = "0 à 4" })
+                            <label>Satisfaction au travail (0–4)</label>
+                        </div>
+                    </div>
+
+                    <!-- Bloc 4 : Santé mentale -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-shield-heart me-2"></i>
+                            Santé mentale
+                        </h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("SuicidalThoughts",
+                                     new SelectList(new[] {
+                        new { Value = "0", Text = "Non" },
+                        new { Value = "1", Text = "Oui" }
+                        
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Pensées suicidaires</label>
+                        </div>
+
+                        <div class="alert alert-warning d-flex align-items-start">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <small>
+                                Si vous avez des pensées suicidaires, parlez à un professionnel de santé ou contactez les
+                                services d’urgence de votre pays.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  Bouton prédiction -->
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn btn-gradient px-5 py-2 rounded-pill shadow-lg">
+                        <i class="bi bi-activity me-2"></i> Lancer la Prédiction
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-gradient {
+        background: linear-gradient(135deg, #007bff, #6610f2);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #28a745, #20c997);
+        color: #fff;
+        border: none;
+        transition: transform 0.2s ease-in-out;
+    }
+    .btn-gradient:hover {
+        transform: scale(1.05);
+        color: #fff;
+    }
+    .border-dashed {
+        border-style: dashed !important;
+    }
+</style>
+
+
+<script>
+
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("documentUpload");
+    const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+    // survol (drag over)
+    dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("border-primary", "bg-white");
+    });
+
+    // quitter la zone
+    dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-primary", "bg-white");
+    });
+
+    // déposer le fichier
+    dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-primary", "bg-white");
+
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files; // affecte au vrai input
+            showFileName(fileInput);
+        }
+    });
+
+
+
+
+     function showFileName(input) {
+        if (input.files && input.files.length > 0) {
+            document.getElementById("fileNameDisplay").innerText = "Fichier sélectionné : " + input.files[0].name;
+        }
+    }
+
+    function uploadDocument() {
+        var fileInput = document.getElementById("documentUpload");
+        if (fileInput.files.length === 0) {
+            alert("Veuillez sélectionner un fichier avant d’uploader.");
+            return;
+        }
+
+        var formData = new FormData();
+        formData.append("document", fileInput.files[0]);
+
+        fetch('/Diagnostic/UploadDocument', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Erreur serveur : " + response.status);
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Remplir automatiquement les champs si présents dans le JSON
+            if (document.getElementById("Age"))
+                document.getElementById("Age").value = data.age || "";
+
+            if (document.getElementById("Sexe"))
+                document.getElementById("Sexe").value = data.sexe || "";
+
+            if (document.getElementById("Profession"))
+                document.getElementById("Profession").value = data.profession || "";
+
+            if (document.getElementById("levelstudy"))
+                document.getElementById("levelstudy").value = data.degree || "";
+
+            if (document.getElementById("CGPA"))
+                document.getElementById("CGPA").value = data.cgpa || "";
+
+            if (document.getElementById("SleepDuration"))
+                document.getElementById("SleepDuration").value = data.sleepDuration || "";
+
+            if (document.getElementById("DietaryHabits"))
+                document.getElementById("DietaryHabits").value = data.dietaryHabits || "";
+
+            if (document.getElementById("WorkStudyHours"))
+                document.getElementById("WorkStudyHours").value = data.workStudyHours || "";
+
+            if (document.getElementById("FinancialStress"))
+                document.getElementById("FinancialStress").value = data.financialStress || "";
+
+            if (document.getElementById("FamilyHistory"))
+                document.getElementById("FamilyHistory").value = data.familyHistory || "";
+
+            if (document.getElementById("AcademicPressure"))
+                document.getElementById("AcademicPressure").value = data.academicPressure || "";
+
+            if (document.getElementById("WorkPressure"))
+                document.getElementById("WorkPressure").value = data.workPressure || "";
+
+            if (document.getElementById("StudySatisfaction"))
+                document.getElementById("StudySatisfaction").value = data.studySatisfaction || "";
+
+            if (document.getElementById("JobSatisfaction"))
+                document.getElementById("JobSatisfaction").value = data.jobSatisfaction || "";
+
+            if (document.getElementById("SuicidalThoughts"))
+                document.getElementById("SuicidalThoughts").value = data.suicidalThoughts;
+
+            
+        })
+        .catch(error => alert("Erreur lors de l’upload : " + error.message));
+    }
+
+      
+       
+</script>

@@ -1,0 +1,225 @@
+﻿@{
+    ViewBag.Title = "Diagnostic des Maladies Thyroïdiennes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-capsule-pill me-2 text-danger"></i>
+            Diagnostic des Maladies Thyroïdiennes
+        </h2>
+        <p class="text-muted">Veuillez remplir ce formulaire pour obtenir un diagnostic assisté par l’IA.</p>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-info text-center shadow-sm">
+            <i class="bi bi-clipboard2-check me-2"></i>
+            @Html.Raw(ViewBag.Result)
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-gradient text-white rounded-top-4" style="background: linear-gradient(90deg,#007bff,#6610f2);">
+            <h4 class="mb-0"><i class="bi bi-clipboard-pulse me-2"></i>Formulaire de Diagnostic</h4>
+        </div>
+        <div class="card-body p-4">
+            @using (Html.BeginForm("Thyroide", "Diagnostic", FormMethod.Post))
+            {
+                <div class="row g-4">
+                    <!-- Informations de base -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3"><i class="bi bi-person-fill me-2"></i> Informations de base</h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.TextBox("Age", null, new { @class = "form-control", type = "number", placeholder = "45", required = "required" })
+                            <label>Âge</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Sexe",
+                                     new SelectList(new[] {
+                        new { Value="1", Text="Homme" },
+                        new { Value="0", Text="Femme" }
+                        }, "Value", "Text"),
+                                     "Sélectionner",
+                                     new { @class = "form-select", required = "required" })
+                            <label>Sexe</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Smoking_Yes",
+                                     new List<SelectListItem> {
+                        new SelectListItem { Text="Oui", Value="1" },
+                        new SelectListItem { Text="Non", Value="0" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Fumeur</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("HxSmoking",
+                                     new List<SelectListItem> {
+                        new SelectListItem { Text="Oui", Value="1" },
+                        new SelectListItem { Text="Non", Value="0" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Antécédents de tabac</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("HxRadiotherapy",
+                                     new List<SelectListItem> {
+                        new SelectListItem { Text="Oui", Value="1" },
+                        new SelectListItem { Text="Non", Value="0" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Antécédents de radiothérapie</label>
+                        </div>
+                    </div>
+
+                    <!-- Examen clinique -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3"><i class="bi bi-heart-pulse me-2"></i> Examen clinique</h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("ThyroidFunction",
+                                     new List<SelectListItem> {
+                        new SelectListItem { Text="Euthyroid", Value="Euthyroid" },
+                        new SelectListItem { Text="Clinical Hyperthyroidism", Value="Clinical Hyperthyroidism" },
+                        new SelectListItem { Text="Clinical Hypothyroidism", Value="Clinical Hypothyroidism" },
+                        new SelectListItem { Text="Subclinical Hyperthyroidism", Value="Subclinical Hyperthyroidism" },
+                        new SelectListItem { Text="Subclinical Hypothyroidism", Value="Subclinical Hypothyroidism" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Fonction Thyroïdienne</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("PhysicalExam",
+                                     new List<SelectListItem> {
+                        new SelectListItem { Text="Goitre nodulaire gauche", Value="Single nodular goiter-left" },
+                        new SelectListItem { Text="Goitre multinodulaire", Value="Multinodular goiter" },
+                        new SelectListItem { Text="Goitre nodulaire droit", Value="Single nodular goiter-right" },
+                        new SelectListItem { Text="Normal", Value="Normal" },
+                        new SelectListItem { Text="Goitre diffus", Value="Diffuse goiter" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Examen physique</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Adenopathy",
+                                     new List<SelectListItem> {
+                        new SelectListItem { Text="Oui", Value="1" },
+                        new SelectListItem { Text="Non", Value="0" }
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Adénopathie</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- Classification TNM et Pathologie -->
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3"><i class="bi bi-collection me-2"></i> Classification & Pathologie</h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Pathology",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text="Micropapillary", Value="Micropapillary"},
+                        new SelectListItem{ Text="Papillary", Value="Papillary"},
+                        new SelectListItem{ Text="Follicular", Value="Follicular"},
+                        new SelectListItem{ Text="Hurthel cell", Value="Hurthel cell"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Pathologie</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Focality",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text="Unifocal", Value="1"},
+                        new SelectListItem{ Text="Multifocal", Value="0"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Focalité</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("T",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text= "T1a", Value="0"},
+                        new SelectListItem{ Text="T1b", Value="1"},
+                        new SelectListItem{ Text="T2", Value="2"},
+                        new SelectListItem{ Text="T3a", Value="3"},
+                        new SelectListItem{ Text="T3b", Value="4"},
+                        new SelectListItem{ Text="T4a", Value="5"},
+                        new SelectListItem{ Text="T4b", Value="6"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Classification T</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("N",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text= "N0", Value="0"},
+                        new SelectListItem{ Text="N1a", Value="1"},
+                        new SelectListItem{ Text="N1b", Value="2"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Classification N</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("M",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text= "M0", Value="0"},
+                        new SelectListItem{ Text="M1", Value="1"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Classification M</label>
+                        </div>
+                    </div>
+
+                    <!-- Suivi -->
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3"><i class="bi bi-graph-up me-2"></i> Suivi & Résultats</h5>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Stage",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text="Stage I", Value="0"},
+                        new SelectListItem{ Text="Stage II", Value="1"},
+                        new SelectListItem{ Text="Stage III", Value="2"},
+                        new SelectListItem{ Text="Stage IVA", Value="3"},
+                        new SelectListItem{ Text="Stage IVB", Value="4"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Stade</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Response",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text="Excellent", Value="Excellent"},
+                        new SelectListItem{ Text="Indeterminate", Value="Indeterminate"},
+                        new SelectListItem{ Text="Biochemical Incomplete", Value="Biochemical Incomplete"},
+                        new SelectListItem{ Text="Structural Incomplete", Value="Structural Incomplete"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Réponse au traitement</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            @Html.DropDownList("Recurred",
+                                     new List<SelectListItem> {
+                        new SelectListItem{ Text="Oui", Value="1"},
+                        new SelectListItem{ Text="Non", Value="0"}
+                        }, "Sélectionner", new { @class = "form-select", required = "required" })
+                            <label>Récidive</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5 shadow">
+                        <i class="bi bi-activity me-2"></i> Prédire
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

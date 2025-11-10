@@ -1,0 +1,124 @@
+﻿@{
+    ViewBag.Title = "Diagnostic Risque Cardiaque";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">
+            <i class="bi bi-heart-pulse me-2"></i> Diagnostic du Risque Cardiaque
+        </h1>
+        <p class="text-muted">Remplissez le formulaire avec les informations du patient pour analyser le risque cardiovasculaire.</p>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-info text-center shadow-sm">
+            <i class="bi bi-clipboard2-check me-2"></i>
+            @Html.Raw(ViewBag.Result)
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center py-3"
+                     style="background: linear-gradient(90deg, #0d6efd, #0b5ed7);">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil-square me-2"></i> Formulaire de Saisie
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("Hypertension", "Diagnostic", FormMethod.Post))
+                    {
+                        <div class="row g-3">
+
+                            <div class="form-group col-md-6">
+                                <label>Sexe</label>
+                                @Html.DropDownList("male", new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Homme", Value = "1" },
+                            new SelectListItem { Text = "Femme", Value = "0" }
+                            }, "Sélectionnez", new { @class = "form-control", required = "required" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Âge</label>
+                                @Html.TextBox("age", null, new { @class = "form-control", type = "number", required = "required" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Fumeur Actuel</label>
+                                @Html.DropDownList("currentSmoker", new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Oui", Value = "1" },
+                            new SelectListItem { Text = "Non", Value = "0" }
+                            }, "Sélectionnez", new { @class = "form-control", required = "required" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Cigarettes par Jour</label>
+                                @Html.TextBox("cigsPerDay", null, new { @class = "form-control", type = "number" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Médicaments pour la Tension</label>
+                                @Html.DropDownList("BPMeds", new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Oui", Value = "1" },
+                            new SelectListItem { Text = "Non", Value = "0" }
+                            }, "Sélectionnez", new { @class = "form-control" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Diabète</label>
+                                @Html.DropDownList("diabetes", new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Oui", Value = "1" },
+                            new SelectListItem { Text = "Non", Value = "0" }
+                            }, "Sélectionnez", new { @class = "form-control" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Cholestérol Total</label>
+                                @Html.TextBox("totChol", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Tension Systolique</label>
+                                @Html.TextBox("sysBP", null, new { @class = "form-control", type = "number", step = "0.1" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Tension Diastolique</label>
+                                @Html.TextBox("diaBP", null, new { @class = "form-control", type = "number", step = "0.1" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Indice de Masse Corporelle (IMC)</label>
+                                @Html.TextBox("BMI", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Fréquence Cardiaque</label>
+                                @Html.TextBox("heartRate", null, new { @class = "form-control", type = "number" })
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label>Glucose</label>
+                                @Html.TextBox("glucose", null, new { @class = "form-control", type = "number", step = "0.1" })
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg shadow">
+                                <i class="bi bi-clipboard2-check me-2"></i> Calculer le Risque
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

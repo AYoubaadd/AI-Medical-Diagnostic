@@ -1,0 +1,766 @@
+﻿@{
+    ViewBag.Title = "Diagnostic Général";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">
+            <i class="bi bi-clipboard2-check me-2"></i> Diagnostic Général
+        </h1>
+        <p class="text-muted">Remplissez les informations nécessaires pour analyser différents risques de santé.</p>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="alert alert-info text-center shadow-sm">
+            <i class="bi bi-info-circle me-2"></i>
+            @Html.Raw(ViewBag.Result)
+        </div>
+    }
+
+    @* Formulaire global pour toutes les sections *@
+    @using (Html.BeginForm("General", "Diagnostic", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div class="accordion" id="diagnosticAccordion">
+
+            <!-- Section Cancer du Poumon -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingCancer">
+                    <button class="accordion-button bg-primary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCancer" aria-expanded="true" aria-controls="collapseCancer">
+                        <i class="bi bi-journal-medical me-2"></i> Cancer du Poumon
+                    </button>
+                </h2>
+                <div id="collapseCancer" class="accordion-collapse collapse show" aria-labelledby="headingCancer" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3"><i class="bi bi-person-fill me-2"></i> Informations Personnelles</h5>
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Cancer_Sexe", new List<SelectListItem>
+                                {
+                                new SelectListItem { Text = "Homme", Value = "1" },
+                                new SelectListItem { Text = "Femme", Value = "0" }
+                                }, "Sélectionner", new { @class = "form-select", required = "required" })
+                                    <label>Sexe</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cancer_AGE", null, new { @class = "form-control", type = "number", min = "0", placeholder = "Âge", required = "required" })
+                                    <label>Âge</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("SMOKING", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Tabagisme</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("YELLOW_FINGERS", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Doigts Jaunes</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("ANXIETY", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Anxiété</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3"><i class="bi bi-heart-pulse-fill me-2"></i> Santé Générale</h5>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("PEER_PRESSURE", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Pression des Pairs</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("CHRONIC_DISEASE", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Maladie Chronique</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("FATIGUE", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Fatigue</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("ALLERGY", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Allergie</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("WHEEZING", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Sifflement Respiratoire</label>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="my-4" />
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3"><i class="bi bi-cup-straw me-2"></i> Habitudes de Vie</h5>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("ALCOHOL_CONSUMING", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Consommation d'Alcool</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("COUGHING", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Toux</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3"><i class="bi bi-lungs me-2"></i> Symptômes Respiratoires</h5>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("SHORTNESS_OF_BREATH", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Essoufflement</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("SWALLOWING_DIFFICULTY", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Difficulté à Avaler</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("CHEST_PAIN", null, new { @class = "form-control", type = "number", min = "0", max = "1", placeholder = "0 ou 1" })
+                                    <label>Douleur Thoracique</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Alzheimer -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingAlzheimer">
+                    <button class="accordion-button collapsed bg-warning text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAlzheimer" aria-expanded="false" aria-controls="collapseAlzheimer">
+                        <i class="bi bi-brain me-2"></i> Alzheimer
+                    </button>
+                </h2>
+                <div id="collapseAlzheimer" class="accordion-collapse collapse" aria-labelledby="headingAlzheimer" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="mb-3">
+                            <label>Uploader l'image IRM</label>
+                            <input type="file" name="Alzheimer_Image" class="form-control" accept="image/*" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Tuberculose -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingTuberculose">
+                    <button class="accordion-button collapsed bg-info text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTuberculose" aria-expanded="false" aria-controls="collapseTuberculose">
+                        <i class="bi bi-lungs me-2"></i> Tuberculose
+                    </button>
+                </h2>
+                <div id="collapseTuberculose" class="accordion-collapse collapse" aria-labelledby="headingTuberculose" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="mb-3">
+                            <label>Uploader l'image IRM du Poumon</label>
+                            <input type="file" name="Tuberculose_Image" class="form-control" accept="image/*" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Section Risque Hypertension -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingHypertension">
+                    <button class="accordion-button collapsed bg-secondary text-white" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseHypertension"
+                            aria-expanded="false" aria-controls="collapseHypertension">
+                        <i class="bi bi-activity me-2"></i> Risque Hypertension
+                    </button>
+                </h2>
+                <div id="collapseHypertension" class="accordion-collapse collapse"
+                     aria-labelledby="headingHypertension" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Hypertension_Sexe", new List<SelectListItem>
+                                {
+                                new SelectListItem { Text = "Homme", Value = "1" },
+                                new SelectListItem { Text = "Femme", Value = "0" }
+                                }, "Sélectionner", new { @class = "form-select",  })
+                                    <label>Sexe</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_Age", null, new { @class = "form-control", type = "number", placeholder = "Âge"})
+                                    <label>Âge</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Hypertension_Fumeur", new List<SelectListItem>
+                                {
+                                new SelectListItem { Text = "Oui", Value = "1" },
+                                new SelectListItem { Text = "Non", Value = "0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Fumeur Actuel</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_CigsPerDay", null, new { @class = "form-control", type = "number", placeholder = "Cigarettes par jour" })
+                                    <label>Cigarettes par Jour</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Hypertension_BPMeds", new List<SelectListItem>
+                                {
+                                new SelectListItem { Text = "Oui", Value = "1" },
+                                new SelectListItem { Text = "Non", Value = "0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Médicaments pour la Tension</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Hypertension_Diabetes", new List<SelectListItem>
+                                {
+                                new SelectListItem { Text = "Oui", Value = "1" },
+                                new SelectListItem { Text = "Non", Value = "0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Diabète</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_TotChol", null, new { @class = "form-control", type = "number", step = "0.01", placeholder = "Cholestérol total" })
+                                    <label>Cholestérol Total</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_SysBP", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Tension Systolique" })
+                                    <label>Tension Systolique</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_DiaBP", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Tension Diastolique" })
+                                    <label>Tension Diastolique</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_BMI", null, new { @class = "form-control", type = "number", step = "0.01", placeholder = "Indice de Masse Corporelle" })
+                                    <label>Indice de Masse Corporelle (IMC)</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_HeartRate", null, new { @class = "form-control", type = "number", placeholder = "Fréquence cardiaque" })
+                                    <label>Fréquence Cardiaque</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Hypertension_Glucose", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Glucose" })
+                                    <label>Glucose</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Section Risque Thyroïde -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingThyroid">
+                    <button class="accordion-button collapsed bg-secondary text-white" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseThyroid"
+                            aria-expanded="false" aria-controls="collapseThyroid">
+                        <i class="bi bi-capsule-pill me-2"></i> Risque Thyroïdien
+                    </button>
+                </h2>
+                <div id="collapseThyroid" class="accordion-collapse collapse"
+                     aria-labelledby="headingThyroid" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-3">
+
+                            <!-- Informations de base -->
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Thyroid_Age", null, new { @class = "form-control", type = "number", placeholder = "Âge" })
+                                    <label>Âge</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Sexe",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Homme", Value="1" },
+                                new SelectListItem { Text="Femme", Value="0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Sexe</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Smoking",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Oui", Value="1" },
+                                new SelectListItem { Text="Non", Value="0" }
+                                }, "Sélectionner", new { @class = "form-select"})
+                                    <label>Fumeur</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_HxSmoking",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Oui", Value="1" },
+                                new SelectListItem { Text="Non", Value="0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Antécédents de tabac</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_HxRadiotherapy",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Oui", Value="1" },
+                                new SelectListItem { Text="Non", Value="0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Antécédents de radiothérapie</label>
+                                </div>
+                            </div>
+
+                            <!-- Examen clinique -->
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Function",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Euthyroid", Value="Euthyroid" },
+                                new SelectListItem { Text="Clinical Hyperthyroidism", Value="Clinical Hyperthyroidism" },
+                                new SelectListItem { Text="Clinical Hypothyroidism", Value="Clinical Hypothyroidism" },
+                                new SelectListItem { Text="Subclinical Hyperthyroidism", Value="Subclinical Hyperthyroidism" },
+                                new SelectListItem { Text="Subclinical Hypothyroidism", Value="Subclinical Hypothyroidism" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Fonction Thyroïdienne</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_PhysicalExam",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Goitre nodulaire gauche", Value="Single nodular goiter-left" },
+                                new SelectListItem { Text="Goitre multinodulaire", Value="Multinodular goiter" },
+                                new SelectListItem { Text="Goitre nodulaire droit", Value="Single nodular goiter-right" },
+                                new SelectListItem { Text="Normal", Value="Normal" },
+                                new SelectListItem { Text="Goitre diffus", Value="Diffuse goiter" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Examen physique</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Adenopathy",
+                                             new List<SelectListItem> {
+                                new SelectListItem { Text="Oui", Value="1" },
+                                new SelectListItem { Text="Non", Value="0" }
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Adénopathie</label>
+                                </div>
+                            </div>
+
+                            <!-- Classification TNM et Pathologie -->
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Pathology",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text="Micropapillary", Value="Micropapillary"},
+                                new SelectListItem{ Text="Papillary", Value="Papillary"},
+                                new SelectListItem{ Text="Follicular", Value="Follicular"},
+                                new SelectListItem{ Text="Hurthel cell", Value="Hurthel cell"}
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Pathologie</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Focality",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text="Unifocal", Value="1"},
+                                new SelectListItem{ Text="Multifocal", Value="0"}
+                                }, "Sélectionner", new { @class = "form-select"})
+                                    <label>Focalité</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_T",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text= "T1a", Value="0"},
+                                new SelectListItem{ Text="T1b", Value="1"},
+                                new SelectListItem{ Text="T2", Value="2"},
+                                new SelectListItem{ Text="T3a", Value="3"},
+                                new SelectListItem{ Text="T3b", Value="4"},
+                                new SelectListItem{ Text="T4a", Value="5"},
+                                new SelectListItem{ Text="T4b", Value="6"}
+                                }, "Sélectionner", new { @class = "form-select"})
+                                    <label>Classification T</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_N",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text= "N0", Value="0"},
+                                new SelectListItem{ Text="N1a", Value="1"},
+                                new SelectListItem{ Text="N1b", Value="2"}
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Classification N</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_M",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text= "M0", Value="0"},
+                                new SelectListItem{ Text="M1", Value="1"}
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Classification M</label>
+                                </div>
+                            </div>
+
+                            <!-- Suivi -->
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Stage",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text="Stage I", Value="0"},
+                                new SelectListItem{ Text="Stage II", Value="1"},
+                                new SelectListItem{ Text="Stage III", Value="2"},
+                                new SelectListItem{ Text="Stage IVA", Value="3"},
+                                new SelectListItem{ Text="Stage IVB", Value="4"}
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Stade</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Response",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text="Excellent", Value="Excellent"},
+                                new SelectListItem{ Text="Indeterminate", Value="Indeterminate"},
+                                new SelectListItem{ Text="Biochemical Incomplete", Value="Biochemical Incomplete"},
+                                new SelectListItem{ Text="Structural Incomplete", Value="Structural Incomplete"}
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Réponse au traitement</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Thyroid_Recurred",
+                                             new List<SelectListItem> {
+                                new SelectListItem{ Text="Oui", Value="1"},
+                                new SelectListItem{ Text="Non", Value="0"}
+                                }, "Sélectionner", new { @class = "form-select" })
+                                    <label>Récidive</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Diagnostic Hépatite -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingHepatite">
+                    <button class="accordion-button collapsed bg-primary text-white" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseHepatite"
+                            aria-expanded="false" aria-controls="collapseHepatite">
+                        <i class="bi bi-virus me-2"></i> Diagnostic Hépatite
+                    </button>
+                </h2>
+                <div id="collapseHepatite" class="accordion-collapse collapse"
+                     aria-labelledby="headingHepatite" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label>Âge</label>
+                                @Html.TextBox("Hepatite_Age", null, new { @class = "form-control", type = "number", step = "1" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Sexe</label>
+                                @Html.DropDownList("Hepatite_Sexe", new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Homme", Value = "1" },
+                            new SelectListItem { Text = "Femme", Value = "0" }
+                            }, "Sélectionner", new { @class = "form-control" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Albumine</label>
+                                @Html.TextBox("Hepatite_Albumine", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Phosphatase Alcaline</label>
+                                @Html.TextBox("Hepatite_PhosphataseAlcaline", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Alanine Aminotransférase</label>
+                                @Html.TextBox("Hepatite_AlanineAminotransferase", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Aspartate Aminotransférase</label>
+                                @Html.TextBox("Hepatite_AspartateAminotransferase", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Bilirubine</label>
+                                @Html.TextBox("Hepatite_Bilirubine", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Cholinestérase</label>
+                                @Html.TextBox("Hepatite_Cholinesterase", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Cholestérol</label>
+                                @Html.TextBox("Hepatite_Cholesterol", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Créatinine</label>
+                                @Html.TextBox("Hepatite_Creatinine", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Gamma-glutamyltransférase</label>
+                                @Html.TextBox("Hepatite_GammaGlutamyltransferase", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Protéine Totale</label>
+                                @Html.TextBox("Hepatite_ProteineTotale", null, new { @class = "form-control", type = "number", step = "0.01" })
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Diagnostic Cardiaque -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingCardiaque">
+                    <button class="accordion-button collapsed bg-danger text-white" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseCardiaque"
+                            aria-expanded="false" aria-controls="collapseCardiaque">
+                        <i class="bi bi-heart-pulse-fill me-2"></i> Diagnostic Cardiaque
+                    </button>
+                </h2>
+                <div id="collapseCardiaque" class="accordion-collapse collapse"
+                     aria-labelledby="headingCardiaque" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-3">
+                            <!-- Informations personnelles -->
+                            <div class="col-md-6">
+                                <h6 class="text-danger"><i class="bi bi-person-fill me-2"></i> Informations personnelles</h6>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Age", null, new { @class = "form-control", type = "number", placeholder = "Ex: 45" })
+                                    <label>Âge</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.DropDownList("Cardiaque_Sexe",
+                                             new SelectList(new[] {
+                                new { Value="1", Text="Homme" },
+                                new { Value="0", Text="Femme" }
+                                }, "Value", "Text"),
+                                             "Sélectionner",
+                                             new { @class = "form-select" })
+                                    <label>Sexe</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Thoracique", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 2" })
+                                    <label>Type de douleur thoracique</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Pression", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 120" })
+                                    <label>Pression artérielle au repos</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Cholesterol", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 240" })
+                                    <label>Cholestérol sérique</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Glycemie", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 90" })
+                                    <label>Glycémie à jeun</label>
+                                </div>
+                            </div>
+
+                            <!-- Examens cliniques -->
+                            <div class="col-md-6">
+                                <h6 class="text-danger"><i class="bi bi-clipboard-heart me-2"></i> Examens cliniques</h6>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_ECG", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 0.2" })
+                                    <label>ECG au repos</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Frequence", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 160" })
+                                    <label>Fréquence cardiaque max</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Angine", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "0 ou 1" })
+                                    <label>Angine induite par l’exercice</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Oldpeak", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "Ex: 1.4" })
+                                    <label>Oldpeak (dépression ST)</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Pente", null, new { @class = "form-control", type = "number", step = "0.1", placeholder = "0,1,2" })
+                                    <label>Pente de ST</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Nombre", null, new { @class = "form-control", type = "number", step = "1", placeholder = "Ex: 3" })
+                                    <label>Nombre de vaisseaux colorés</label>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    @Html.TextBox("Cardiaque_Thalassemia", null, new { @class = "form-control", type = "number", step = "1", placeholder = "Ex: 2" })
+                                    <label>Thalassemia</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Section Dépression -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingDepression">
+                    <button class="accordion-button collapsed bg-primary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDepression" aria-expanded="false" aria-controls="collapseDepression">
+                        <i class="bi bi-emoji-frown-fill me-2"></i> Dépression
+                    </button>
+                </h2>
+                <div id="collapseDepression" class="accordion-collapse collapse" aria-labelledby="headingDepression" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-4">
+                            <!-- Bloc Profil & Scolarité/Profession -->
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3">Profil & Scolarité/Profession</h5>
+                                @Html.TextBox("Dep_Age", null, new { @class = "form-control mb-3", type = "number", placeholder = "Âge", required = "required" })
+                                @Html.DropDownList("Dep_Genre", new SelectList(new[] {
+                            new { Value = "1", Text = "Homme" },
+                            new { Value = "0", Text = "Femme" }
+                            }, "Value", "Text"), "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                @Html.DropDownList("Dep_Profession", new SelectList(new[] {
+                            new { Value = "1", Text = "Étudiant" },
+                            new { Value = "2", Text = "Employé" },
+                            new { Value = "3", Text = "Ingénieur civil" },
+                            new { Value = "4", Text = "Architecte" },
+                            new { Value = "5", Text = "UX/UI Designer" },
+                            new { Value = "6", Text = "Marketeur digital" },
+                            new { Value = "7", Text = "Rédacteur de contenu" },
+                            new { Value = "8", Text = "Consultant éducatif" },
+                            new { Value = "9", Text = "Enseignant" },
+                            new { Value = "10", Text = "Manager" },
+                            new { Value = "11", Text = "Chef cuisinier" },
+                            new { Value = "12", Text = "Médecin" },
+                            new { Value = "13", Text = "Entrepreneur" },
+                            new { Value = "14", Text = "Avocat" },
+                            new { Value = "15", Text = "Pharmacien" }
+                            }, "Value", "Text"), "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                @Html.DropDownList("Dep_SuicidalThoughts", new SelectList(new[] {
+                            new { Value = "1", Text = "Licence / Équivalent" },
+                            new { Value = "2", Text = "Master / Équivalent" },
+                            new { Value = "3", Text = "Doctorat / Médecine (PhD, MD…)" },
+                            new { Value = "4", Text = "Autres" }
+                            }, "Value", "Text"), "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                @Html.TextBox("Dep_CGPA", null, new { @class = "form-control mb-3", type = "number", step = "0.01", min = "0", max = "10", placeholder = "Ex : 7.50" })
+                            </div>
+
+                            <!-- Bloc Sommeil & Habitudes de vie -->
+                            <div class="col-md-6">
+                                <h5 class="text-primary mb-3">Sommeil & Habitudes de vie</h5>
+                                @Html.DropDownList("Dep_SleepDuration", new SelectList(new[] {
+                            new { Value = "0", Text = "Moins de 5 heures" },
+                            new { Value = "1", Text = "5 – 6 heures" },
+                            new { Value = "2", Text = "7 – 8 heures" },
+                            new { Value = "3", Text = "Plus de 8 heures" },
+                            new { Value = "4", Text = "Autres" }
+                            }, "Value", "Text"), "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                @Html.DropDownList("Dep_DietaryHabits", new SelectList(new[] {
+                            new { Value = "1", Text = "Saines" },
+                            new { Value = "2", Text = "Modérées" },
+                            new { Value = "3", Text = "Mauvaises" },
+                            new { Value = "4", Text = "Autres" }
+                            }, "Value", "Text"), "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                @Html.TextBox("Dep_WorkStudyHours", null, new { @class = "form-control mb-3", type = "number", min = "0", placeholder = "Ex : 6" })
+                                @Html.TextBox("Dep_FinancialStress", null, new { @class = "form-control mb-3", type = "number", min = "0", max = "5", placeholder = "0 à 5" })
+                                @Html.DropDownList("Dep_FamilyHistory", new SelectList(new[] {
+                            new { Value = "1", Text = "Oui" },
+                            new { Value = "0", Text = "Non" }
+                            }, "Value", "Text"), "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Diabète -->
+            <div class="accordion-item mb-3">
+                <h2 class="accordion-header" id="headingDiabete">
+                    <button class="accordion-button collapsed bg-success text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiabete" aria-expanded="false" aria-controls="collapseDiabete">
+                        <i class="bi bi-droplet-half me-2"></i> Diabète
+                    </button>
+                </h2>
+                <div id="collapseDiabete" class="accordion-collapse collapse" aria-labelledby="headingDiabete" data-bs-parent="#diagnosticAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-4">
+                            <!-- Bloc Infos personnelles -->
+                            <div class="col-md-6">
+                                @Html.DropDownList("Dia_Sex", new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Femme", Value = "0" },
+                            new SelectListItem { Text = "Homme", Value = "1" }
+                            }, "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                @Html.TextBox("Dia_Age", null, new { @class = "form-control mb-3", type = "number", placeholder = "Âge", required = "required" })
+                                @Html.TextBox("Dia_Education", null, new { @class = "form-control mb-3", type = "number", placeholder = "Niveau d'éducation" })
+                                @Html.TextBox("Dia_Income", null, new { @class = "form-control mb-3", type = "number", placeholder = "Niveau de revenu" })
+                            </div>
+
+                            <!-- Bloc Santé -->
+                            <div class="col-md-6">
+                                @foreach (var field in new[] {
+                            new { Name = "Dia_HighBP", Label = "Hypertension artérielle" },
+                            new { Name = "Dia_HighChol", Label = "Taux de cholestérol élevé" },
+                            new { Name = "Dia_CholCheck", Label = "Dépistage du cholestérol effectué" },
+                            new { Name = "Dia_Smoker", Label = "Fumeur" },
+                            new { Name = "Dia_Stroke", Label = "Antécédents AVC" },
+                            new { Name = "Dia_HeartDiseaseorAttack", Label = "Maladie cardiaque / crise cardiaque" },
+                            new { Name = "Dia_PhysActivity", Label = "Pratique d'activité physique" },
+                            new { Name = "Dia_Fruits", Label = "Consommation de fruits" },
+                            new { Name = "Dia_Veggies", Label = "Consommation de légumes" },
+                            new { Name = "Dia_HvyAlcoholConsump", Label = "Consommation excessive d'alcool" },
+                            new { Name = "Dia_AnyHealthcare", Label = "Accès à un système de santé" },
+                            new { Name = "Dia_NoDocbcCost", Label = "Problèmes financiers pour consulter un médecin" },
+                            new { Name = "Dia_DiffWalk", Label = "Difficultés à marcher" }
+                            })
+                                {
+                                    <div class="form-floating mb-3">
+                                        @Html.DropDownList(field.Name, new List<SelectListItem>
+                                {
+                                new SelectListItem { Text = "Non", Value = "0" },
+                                new SelectListItem { Text = "Oui", Value = "1" }
+                                }, "Sélectionner", new { @class = "form-select mb-3", required = "required" })
+                                        <label>@field.Label</label>
+                                    </div>
+                                }
+
+                                @Html.TextBox("Dia_BMI", null, new { @class = "form-control mb-3", type = "number", step = "0.1", placeholder = "Indice de masse corporelle" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-lg btn-success shadow">
+                <i class="bi bi-check2-circle me-2"></i> Lancer le Diagnostic Général
+            </button>
+        </div>
+    }
+</div>

@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "Accueil - Diagnostic Médical";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e6f7f9, #f0fdf4); /* bleu clair -> vert très doux */
+        min-height: 100vh;
+    }
+
+    .card {
+        border-radius: 1rem;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-primary, .btn-outline-primary {
+        border-radius: 50px;
+    }
+
+    h1 {
+        font-weight: 700;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- Titre principal -->
+    <h1 class="text-center mb-2">🩺 Diagnostic Médical Assisté par IA</h1>
+    <p class="text-center text-muted mb-5">
+        Obtenez un aperçu rapide et fiable de votre santé grâce à notre intelligence artificielle.
+    </p>
+
+    <!-- Bouton principal -->
+    <div class="text-center mb-5">
+        <a class="btn-gradient btn-lg px-5 fw-bold shadow-lg"
+           href="@Url.Action("General", "Diagnostic")">
+            <i class="bi bi-activity me-2"></i> Lancer le Diagnostic Général
+        </a>
+    </div>
+
+
+
+
+    <p class="text-center mb-5 fw-semibold">Choisissez une maladie à diagnostiquer :</p>
+
+    <!-- Cartes -->
+    <div class="row g-4">
+        <!-- Maladie Cardiaque -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-heart-pulse-fill text-danger fs-1 mb-3"></i>
+                    <h5 class="card-title">Maladie Cardiaque</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Cardiaque", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thyroïde -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-stars fs-1 mb-3 text-success"></i>
+                    <h5 class="card-title">Maladie Thyroïdienne</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Thyroide", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dépression -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-emoji-frown-fill fs-1 mb-3 text-info"></i>
+                    <h5 class="card-title">Dépression</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Depression", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diabète -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-droplet-fill fs-1 mb-3 text-primary"></i>
+                    <h5 class="card-title">Diabète</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Diabete", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancer Poumon -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-lungs-fill fs-1 mb-3 text-danger"></i>
+                    <h5 class="card-title">Cancer du Poumon</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Cancer", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alzheimer -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-person-fill fs-1 mb-3 text-secondary"></i>
+                    <h5 class="card-title">Alzheimer</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Alzheimer", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tuberculose -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-cloud-drizzle-fill fs-1 mb-3 text-info"></i>
+                    <h5 class="card-title">Tuberculose</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Tuberculose", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hépatite C -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-droplet fs-1 mb-3 text-success"></i>
+                    <h5 class="card-title">Hépatite C</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("HepatiteC", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hypertension -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-sm h-100 text-center border-0">
+                <div class="card-body">
+                    <i class="bi bi-heart-fill fs-1 mb-3 text-warning"></i>
+                    <h5 class="card-title">Hypertension</h5>
+                    <a class="btn btn-outline-primary mt-3" href="@Url.Action("Hypertension", "Diagnostic")">Diagnostiquer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-gradient {
+        display: inline-block;
+        padding: 18px 50px; /* plus grand que btn-lg */
+        font-size: 1.4rem; /* texte plus grand */
+        border-radius: 50px;
+        color: #fff !important;
+        text-decoration: none;
+        background: linear-gradient(90deg, #0d6efd, #20c997); /* Bleu → Vert médical */
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #0b5ed7, #198754); /* gradient plus foncé au hover */
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+</style>
