@@ -6,6 +6,7 @@ Les prédictions sont réalisées localement avec des modèles ONNX. L'applicati
 
 > **Avertissement :** ce projet est un outil de démonstration et d'apprentissage. Il ne remplace ni un diagnostic médical, ni l'avis d'un professionnel de santé. Ne l'utilisez pas pour prendre une décision médicale seule.
 
+
 ## Fonctionnalités
 
 - Diagnostic dédié pour :
