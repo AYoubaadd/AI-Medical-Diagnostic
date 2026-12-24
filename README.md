@@ -167,6 +167,4 @@ Les contributions sont les bienvenues :
 3. Exécuter `dotnet build` avant de proposer la contribution.
 4. Ouvrir une pull request en décrivant le problème, la solution et les tests effectués.
 
-## Licence
 
-Aucune licence n'est actuellement déclarée dans ce dépôt. Avant toute réutilisation, redistribution ou déploiement commercial, contactez le propriétaire du projet afin de connaître les conditions d'utilisation.
